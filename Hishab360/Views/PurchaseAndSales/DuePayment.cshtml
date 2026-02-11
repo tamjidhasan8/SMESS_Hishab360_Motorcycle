@@ -1,0 +1,165 @@
+﻿@model Hishab360.DTO.Entity.PurchaseAndSales_Entity
+@{
+    ViewData["Title"] = "Sales Management";
+    ViewData["Caption"] = "Sales Management";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap5.min.css" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<!-- Select2 Default + Bootstrap Theme -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/ttskch/select2-bootstrap4-theme@1.6.2/dist/select2-bootstrap4.min.css" rel="stylesheet" />
+
+<style>
+    body {
+        background-color: #f8fafc;
+        font-family: 'Inter', sans-serif;
+        color: #343a40;
+    }
+
+    .card {
+        border-radius: 16px;
+        border: none;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
+        background: #fff;
+        transition: box-shadow 0.3s ease;
+    }
+
+        .card:hover {
+            box-shadow: 0 14px 30px rgb(0 0 0 / 0.12);
+        }
+
+    .card-header {
+        background: linear-gradient(90deg, #4f6ef7, #0d6efd);
+        color: #fff;
+        font-weight: 500;
+        font-size: 1rem;
+        border-radius: 16px 16px 0 0;
+        padding: 1.1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        user-select: none;
+        box-shadow: inset 0 -3px 8px rgb(0 0 0 / 0.15);
+    }
+
+    .form-control, .form-select, .select2-selection {
+        font-size: 0.8rem;
+        border-radius: 8px;
+        height: 3   2px !important;
+        padding: 4px 10px;
+        border: 1.8px solid #ced4da;
+        margin-bottom: 6px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #495057;
+        margin-bottom: 4px;
+    }
+
+    .purchase-details-small {
+        font-size: 0.75rem;
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+        .purchase-details-small th, .purchase-details-small td {
+            padding: 4px 6px;
+            vertical-align: middle;
+            border: 1px solid #dee2e6;
+        }
+
+        .purchase-details-small th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+
+</style>
+
+<div class="container my-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="Sales">
+                <input type="hidden" asp-for="id" />
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label asp-for="purchase_amount" class="form-label">Purchase Amount</label>
+                            <input asp-for="purchase_amount" type="number" step="0.001" class="form-control" readonly />
+                        </div>
+                        <div class="col-md-2">
+                            <label asp-for="purchase_paid_amount" class="form-label">Paid Amount</label>
+                            <input asp-for="purchase_paid_amount" type="number" step="0.001" class="form-control" />
+                        </div>
+                        <div class="col-md-2">
+                            <label asp-for="purchase_due_amount" class="form-label">Due Amount</label>
+                            <input asp-for="purchase_due_amount" type="number" step="0.001"  class="form-control" />
+                        </div>
+                        <div class="col-md-2">
+                            <label asp-for="purchase_payment_type" class="form-label">Payment Type</label>
+                            <select asp-for="purchase_payment_type" readonly class="form-select form-control">
+                                <option value="Paid">Paid</option>
+                                <option value="Due">Due</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Buttons at bottom center -->
+                    <div class=" mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa fa-save me-2"></i> Save
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fa fa-times me-2"></i> Cancel
+                        </a>
+                    </div>
+                    </form>
+                </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script>
+        $(function () {          
+
+            // Auto Due Calculation
+            function updateDueAmount() {
+                var purchaseAmount = parseFloat($('[name="purchase_amount"]').val()) || 0;
+                var paidAmount = parseFloat($('[name="purchase_paid_amount"]').val()) || 0;
+                var due = purchaseAmount - paidAmount;
+                if (due < 0) due = 0;
+                $('[name="purchase_due_amount"]').val(due.toFixed(3));
+                if (due == 0)
+                {
+                        $("#purchase_payment_type").val("Paid").trigger("change");
+                }
+                else
+                {
+                        $("#purchase_payment_type").val("Due").trigger("change");
+                }
+            }
+            $('[name="purchase_paid_amount"]').on('input', updateDueAmount);
+            updateDueAmount();
+        });
+    </script>
+}

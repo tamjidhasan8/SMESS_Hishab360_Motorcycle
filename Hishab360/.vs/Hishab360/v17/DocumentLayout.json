@@ -1,0 +1,201 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\views\\salesreport\\saleswisereportresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\salesreport\\saleswisereportresult.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\views\\salesreport\\saleswisecustomerpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\salesreport\\saleswisecustomerpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\views\\item\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\item\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\views\\purchaseandsales\\customercopy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\purchaseandsales\\customercopy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\controllers\\purchaseandsalescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:controllers\\purchaseandsalescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\views\\purchaseandsales\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:views\\purchaseandsales\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{751B3E36-75AB-4C36-9794-5EECDF332BC5}|..\\Hishab360.DTO\\Hishab360.DTO.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360.dto\\entity\\purchaseandsales_entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|f:\\smess ofice work\\smess hishab360_motorcycal\\hishab360\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F6D0F389-F827-47C4-840A-579E9E3AF169}|Hishab360.Web.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SaleswiseReportResult.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\SalesReport\\SaleswiseReportResult.cshtml",
+              "RelativeDocumentMoniker": "Views\\SalesReport\\SaleswiseReportResult.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\SalesReport\\SaleswiseReportResult.cshtml",
+              "RelativeToolTip": "Views\\SalesReport\\SaleswiseReportResult.cshtml",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAIwIoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-10T15:51:51.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SaleswiseCustomerPayment.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\SalesReport\\SaleswiseCustomerPayment.cshtml",
+              "RelativeDocumentMoniker": "Views\\SalesReport\\SaleswiseCustomerPayment.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\SalesReport\\SaleswiseCustomerPayment.cshtml",
+              "RelativeToolTip": "Views\\SalesReport\\SaleswiseCustomerPayment.cshtml",
+              "ViewState": "AgIAADIAAAAAAAAAAAAIwE0AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-10T15:48:54.162Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAPsBAAAAAAAAAAAAABECAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-01T19:14:20.961Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CustomerCopy.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\PurchaseAndSales\\CustomerCopy.cshtml",
+              "RelativeDocumentMoniker": "Views\\PurchaseAndSales\\CustomerCopy.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\PurchaseAndSales\\CustomerCopy.cshtml",
+              "RelativeToolTip": "Views\\PurchaseAndSales\\CustomerCopy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T19:42:09.664Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "PurchaseAndSales_Entity.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360.DTO\\Entity\\PurchaseAndSales_Entity.cs",
+              "RelativeDocumentMoniker": "..\\Hishab360.DTO\\Entity\\PurchaseAndSales_Entity.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360.DTO\\Entity\\PurchaseAndSales_Entity.cs",
+              "RelativeToolTip": "..\\Hishab360.DTO\\Entity\\PurchaseAndSales_Entity.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAkwEEAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T19:38:09.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-17T11:49:37.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CustomerController.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Controllers\\CustomerController.cs",
+              "RelativeDocumentMoniker": "Controllers\\CustomerController.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Controllers\\CustomerController.cs",
+              "RelativeToolTip": "Controllers\\CustomerController.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAswD4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-01T12:22:43.611Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\Item\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Item\\Index.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\Item\\Index.cshtml",
+              "RelativeToolTip": "Views\\Item\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-01T12:47:12.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "PurchaseAndSalesController.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Controllers\\PurchaseAndSalesController.cs",
+              "RelativeDocumentMoniker": "Controllers\\PurchaseAndSalesController.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Controllers\\PurchaseAndSalesController.cs",
+              "RelativeToolTip": "Controllers\\PurchaseAndSalesController.cs",
+              "ViewState": "AgIAAGIBAAAAAAAAAAAkwIQBAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-23T19:37:31.003Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\PurchaseAndSales\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\PurchaseAndSales\\Index.cshtml",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Views\\PurchaseAndSales\\Index.cshtml",
+              "RelativeToolTip": "Views\\PurchaseAndSales\\Index.cshtml",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAAACYBAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-23T19:01:08.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "F:\\SMESS Ofice Work\\SMESS Hishab360_Motorcycal\\Hishab360\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABoAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-17T11:48:57.452Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Hishab360.DTO.Entity.StoreEntry_Entity>
+@{
+    ViewData["Title"] = "Inventory Entries";
+    ViewData["Caption"] = "Inventory Entries";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<!-- CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<style>
+    .form-control {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.35rem;
+        height: 28px;
+        line-height: 1.2;
+    }
+
+    .form-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.1rem;
+        font-weight: 600;
+    }
+
+    .table td, .table th {
+        font-size: 0.75rem;
+        padding: 0.4rem;
+    }
+
+    .dataTables_filter input {
+        height: 30px;
+        font-size: 0.8rem;
+    }
+</style>
+
+<br />
+<div class="container">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table id="storeEntryTable" class="table table-bordered table-striped">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Item</th>
+                        <th>Source</th>
+                        <th>Source No.</th>
+                        <th>Unit Price</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.entry_date?.ToString("yyyy-MM-dd")</td>
+                            <td>@item.Items?.name</td>
+                            <td>@item.source_type</td>
+                            <td>@item.source_no</td>
+                            <td>@item.store_price.ToString("N2")</td>
+                            <td>@item.details</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- JS Dependencies -->
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.4/js/dataTables.bootstrap4.min.js"></script>
+
+    <script> 
+        $(document).ready(function () {
+            $('#storeEntryTable').DataTable({
+                pageLength: 10,
+                lengthChange: false,
+                language: {
+                    search: '',
+                    searchPlaceholder: 'Search entry...'
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "HR Page";
+    ViewData["Caption"] = "HR Manu";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<button class="btn btn-info mt-4" onclick="goBack()"><span> <i class="fa-solid fa-arrow-left "></i></span> Back</button>
+
+
+<br />
+<div class="row mt-n4">
+    <div class="col-md-3"></div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-body">
+                <a class="btn btn-app bg-success" asp-controller="Company" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/company.png" style="width:90px;height:65px;" />
+                    <h6>Company Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="CompanyShares" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/share.png" style="width:90px;height:65px;" />
+                    <h6>Company Share Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="EmployeePost" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/post.png" style="width:90px;height:65px;" />
+                    <h6>Employee Post Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="Employee" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/emp.png" style="width:90px;height:65px;" />
+                    <h6>Employee Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="AttendanceSheet" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/emp.png" style="width:90px;height:65px;" />
+                    <h6>Daily Attendance</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="EmployeeSalaryPayments" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/salary.png" style="width:90px;height:65px;" />
+                    <h6>Salary Generation</h6>
+                </a>
+
+                @*<a class="btn btn-app bg-danger">
+            <i class="fas fa-inbox"></i> Orders
+        </a>
+        <a class="btn btn-app bg-warning">
+            <i class="fas fa-envelope"></i> Inbox
+        </a>
+        <a class="btn btn-app bg-info">
+            <i class="fas fa-heart"></i> Likes
+        </a>*@
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>
+
+@section scripts{
+
+    <script>
+            function goBack() {
+                history.back();
+            }
+    </script>
+}

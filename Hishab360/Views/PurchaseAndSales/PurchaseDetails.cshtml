@@ -1,0 +1,198 @@
+﻿@model Hishab360.DTO.Entity.PurchaseAndSales_Entity
+@{
+    ViewData["Title"] = "Purchases Details";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<style>
+    .details-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        padding: 25px 30px;
+        max-width: 1050px;
+        margin: 30px auto;
+        font-size: 14px;
+        border: 1px solid #f1f1f1;
+    }
+
+    .card-header {
+        text-align: center;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e9ecef;
+        margin-bottom: 20px;
+    }
+
+        .card-header h2 {
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #0d6efd;
+        }
+
+        .card-header small {
+            color: #6c757d;
+            display: block;
+            line-height: 1.5;
+        }
+
+    table.table-bordered th {
+        background-color: #f8f9fa;
+        font-weight: 600;
+        color: #495057;
+    }
+
+    table.table-bordered td {
+        background-color: #fff;
+        color: #212529;
+    }
+
+    .btn-print {
+        display: block;
+        margin: 20px auto 0;
+        padding: 8px 25px;
+        font-size: 15px;
+        border-radius: 30px;
+    }
+
+    .media print {
+        .btn-print, nav, footer
+
+    {
+        display: none !important;
+    }
+
+    body {
+        margin: 10mm;
+    }
+
+    .details-card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+
+    table.table-bordered th {
+        background: #f1f1f1 !important;
+    }
+
+    }
+</style>
+
+<br />
+<div class="details-card">
+    <div class="card-header">
+        <h2>M/S Saiful Motors</h2>
+        <small>
+            All types of new and used motorcycles are bought and sold here.<br />
+            Proprietor: Md. Saiful Islam<br />
+            Address: Shahid Ziaur Rahman Road, Pirganj, Thakurgaon<br />
+            Mobile: 01718-487538, 01761-595738
+        </small>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3">
+        <div class="card-header bg-primary text-white py-2">
+            <h6 class="mb-0">Purchase Details</h6>
+        </div>
+        <div class="card-body p-3">
+            <table class="table table-bordered table-sm mb-0">
+                <tbody>
+                    <tr>
+                        <th>SL No.</th>
+                        <td>@(Model?.sl_no ?? "N/A")</td>
+                        <th>Date</th>
+                        <td>@(Model?.purchase_date?.ToString("dd/MM/yyyy") ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Supplier Name</th>
+                        <td>@(Model?.Supplier?.supplier_name ?? "N/A")</td>
+                        <th>Father Name</th>
+                        <td>@(Model?.Supplier?.father_name ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Supplier NID</th>
+                        <td>@(Model?.Supplier?.nid ?? "N/A")</td>
+                        <th>Supplier Phone</th>
+                        <td>@(Model?.Supplier?.phone ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Supplier Address</th>
+                        <td colspan="3">@(Model?.Supplier?.address ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Agent</th>
+                        <td>@(Model?.PurchaseAgent?.commissionAgent_name ?? "N/A")</td>
+                        <th>Father Name</th>
+                        <td>@(Model?.PurchaseAgent?.contact_name ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Agent NID</th>
+                        <td>@(Model?.PurchaseAgent?.contact_email ?? "N/A")</td>
+                        <th>Agent Phone</th>
+                        <td>@(Model?.PurchaseAgent?.contact_phone ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Agent Address</th>
+                        <td colspan="3">@(Model?.PurchaseAgent?.address ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Motorcycle</th>
+                        <td>@(Model?.Items?.name ?? "N/A")</td>
+                        <th>CC</th>
+                        <td>@(Model?.cc ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Color</th>
+                        <td>@(Model?.color ?? "N/A")</td>
+                        <th>Engine No.</th>
+                        <td>@(Model?.engine_no ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Chasis No.</th>
+                        <td>@(Model?.chasis_no ?? "N/A")</td>
+                        <th>Licence No.</th>
+                        <td>@(Model?.licence_no ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Age</th>
+                        <td>@(Model?.age ?? "N/A")</td>
+                        <th>Get Pass Date</th>
+                        <td>@(Model?.getpass_date?.ToString("dd/MM/yyyy") ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Weight</th>
+                        <td>@(Model?.weight ?? "N/A")</td>
+                        <th>KM</th>
+                        <td>@(Model?.km ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>One Test</th>
+                        <td>@(Model?.one_test ?? "N/A")</td>
+                        <th>Prepars</th>
+                        <td>@(Model?.prepars ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Purchase Amount</th>
+                        <td>@(Model?.purchase_amount.ToString("N2") ?? "0.00")</td>
+                        <th>Commision Amount</th>
+                        <td>@(Model?.purchase_commision_amount.ToString("N2") ?? "0.00")</td>
+                    </tr>
+                    <tr>
+                        <th>Total Amount</th>
+                        <td>@(Model?.total_purchase_amount.ToString("N2") ?? "0.00")</td>
+                        <th>Payment Type</th>
+                        <td>@(Model?.purchase_payment_type ?? "N/A")</td>
+                    </tr>
+                    <tr>
+                        <th>Remarks</th>
+                        <td colspan="3">@Html.Raw(Model?.purchase_notes ?? "N/A")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <button class="btn btn-primary btn-print" onclick="window.print()">
+        <i class="fa fa-print"></i> Print
+    </button>
+</div>

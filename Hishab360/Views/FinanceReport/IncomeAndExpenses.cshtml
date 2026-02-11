@@ -1,0 +1,250 @@
+﻿@*Automatic Genareted View by Istiak AI*@
+
+@{
+    ViewData["Title"] = "Income and Expenses";
+    ViewData["Caption"] = "";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    <link rel="stylesheet" type="text / css" herf="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" herf="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+
+    <style>
+        .FilterStuff > div {
+            float: none;
+        }
+
+        .dataTables_wrapper.FilterStuff.dataTables_filter {
+            float: right
+        }
+    </style>
+}
+<br />
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card" style="width:800px;">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-md-12">
+                        <form method="get">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="ExportPdf()">
+                                        <i class="far fa-file-pdf text-danger"></i> Export to Pdf
+                                    </a>&nbsp;
+                                    <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="exportToExcel()">
+                                        <i class="far fa-file-excel text-danger"></i> Export to Excel
+                                    </a>
+                                </div>
+                                <div class="col-md-6"></div>
+                                <div class="col-md-2 float-right">
+                                    <label for="startDate">Start Date:</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input name="startDate" type="date" id="startDate"
+                                           value="@(ViewBag.startdate != null ? ((DateTime)ViewBag.startdate).ToString("yyyy-MM-dd") : "")"
+                                           class="form-control">
+                                </div>
+                                <div class="col-md-2 float-right">
+                                    <label for="startDate">End Date:</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <input name="endDate" type="date" id="endDate"
+                                           value="@(ViewBag.endDate != null ? ((DateTime)ViewBag.endDate).ToString("yyyy-MM-dd") : "")"
+                                           class="form-control">
+                                </div>
+                                <div class="col-md-2">
+                                    <button id="filterDate" type="button" class="btn btn-primary" onclick="this.form.submit()">Filter</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div id="contentToPrint" class="card-body">
+                <table id="mytable" class="table w-100">
+                    <thead>
+                        <tr>
+                            <th colspan="3" style="text-align:center;"><h5 style="color:mediumblue"><b>Income and Expenses Report</b></h5></th>
+                        </tr>
+                        <tr>
+                            <th colspan="2" style="text-align:center;">Description</th>
+                            <th colspan="1" style="text-align:right;">Amount in BDT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="3" style="text-align:left;">Income</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Sales Revenue</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.SalesRevenue</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:left;"><b>Total Income</b></td>
+                            <td colspan="1" style="text-align:right;"><b>@ViewBag.SalesRevenue</b></td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="3" style="text-align:left;">Expenses</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Purchase</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Purchase</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Employee Salary</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.EmployeeSalary</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Office Expenses</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.OfficeExpenses</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">VAT / TAX</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.VATTAX</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Accounting and Legal</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.AccountingAndLegal</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Advertising</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Advertising</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Depreciation</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Depreciation</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Transport Cost</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.TransportCost</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Insurance</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Insurance</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Interest Expense</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.InterestExpense</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Maintenance and Repairs</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.MaintenanceAndRepairs</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Office Supplies</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.OfficeSupplies</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Postage</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Postage</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Rent</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Rent</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Research and Development</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.ResearchAndDevelopment</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Management Cost</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.ManagementCost</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Taxes and Licenses</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.TaxesAndLicenses</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Telephone</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Telephone</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Travel</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Travel</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Utilities</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.Utilities</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Web Hosting and Domains</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.WebHostingAndDomains</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Car Rent</td>
+                            <td colspan="1" style="text-align:right;">@ViewBag.CarRent</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:left;"><b>Total Opareting Expenses</b></td>
+                            <td colspan="1" style="text-align:right;"><b>@ViewBag.TotalExpenses</b></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:left; color:mediumseagreen;"><b>Retained Earning</b></td>
+                            <td colspan="1" style="text-align: right; color:mediumseagreen; "><b>@ViewBag.RetainedEarning</b></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+
+</div>
+@section scripts{
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+    <script>
+        function ExportPdf() {
+            var element = document.getElementById('contentToPrint');
+            var opt = {
+                margin: 2,
+                filename: 'Income_Expenses.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 5 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+    <script>
+        function exportToExcel() {
+            /* Get table element */
+            var table = document.getElementById("mytable");
+
+            /* Convert table to Excel */
+            var wb = XLSX.utils.table_to_book(table);
+
+            /* Save the Excel file */
+            XLSX.writeFile(wb, "Income_Expenses.xlsx");
+        }
+    </script>
+}

@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Finance Page";
+    ViewData["Caption"] = "Finance Manu";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<br />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<button class="btn btn-info " onclick="goBack()"><span> <i class="fa-solid fa-arrow-left "></i></span> Back</button>
+
+
+<br />
+<div  class="row  my-n4">
+    <div class="col-md-3"></div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-body">
+                <a class="btn btn-app bg-success" asp-controller="FinancialAccount" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fa.png" style="width:90px;height:65px;" />
+                    <h6>Financial Account Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="PostingSetup" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fposting.png" style="width:90px;height:65px;" />
+                    <h6>Posting Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="JournalEntries" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fjun.png" style="width:90px;height:65px;" />
+                    <h6>Journal Entries</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="OpeningBalance" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fopen.png" style="width:90px;height:65px;" />
+                    <h6>Opening Journal</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="CustomerPayments" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fcp.png" style="width:90px;height:65px;" />
+                    <h6>Sales Journal</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="PurchasePayments" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fp.png" style="width:90px;height:65px;" />
+                    <h6>Purchases Journal</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="JournalEntries" asp-action="Create" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/ftax.png" style="width:90px;height:65px;" />
+                    <h6>General Journal</h6>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>
+
+
+@section scripts {
+
+    <script>
+        function goBack() {
+            history.back();
+        }
+    </script>
+}

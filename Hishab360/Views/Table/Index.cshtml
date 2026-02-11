@@ -1,0 +1,30 @@
+﻿@*@model List<string>
+    @{
+        ViewData["Title"] = "Home Page";
+        Layout = "~/Views/Shared/_MainLayout.cshtml";
+    }
+    <h2>Table Names</h2>
+    <ul>
+        @foreach (var tableName in Model)
+        {
+            <li>@tableName</li>
+        }
+    </ul>*@
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<form asp-controller="Table" asp-action="TableDesign" method="get">
+    <div class="form-group">
+        <label for="tableName">Select a Table:</label>
+        <select name="tableName" id="tableName" asp-items="ViewBag.TableNames" class="form-control"></select>
+        @*<select class="form-control" name="tableName" id="tableName">
+                <option value="">-- Select a Table --</option>
+                @foreach (var tableName in ViewBag.TableNames)
+                {
+                    <option value="@tableName">@tableName</option>
+                }
+            </select>*@
+    </div>
+    <button type="submit" class="btn btn-primary">Show Table Design</button>
+</form>

@@ -1,0 +1,551 @@
+﻿@{
+    ViewData["Title"] = "Home";
+
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<br />
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box mb-3">
+            <span class="info-box-icon bg-success elevation-1">
+                <i class="fas fa-shopping-cart"></i> <!-- Purchase -->
+            </span>
+            <div class="info-box-content">
+                <span class="info-box-text">Purchase (@DateTime.Now.Year)</span>
+                <span class="info-box-number">৳ @ViewBag.totalPurchaseThisYear</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box mb-3">
+            <span class="info-box-icon bg-primary elevation-1">
+                <i class="fas fa-file-invoice-dollar"></i> <!-- Purchase Due -->
+            </span>
+            <div class="info-box-content">
+                <span class="info-box-text">Total Purchase Due</span>
+                <span class="info-box-number">৳ @ViewBag.totalPurchaseDue</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box mb-3">
+            <span class="info-box-icon bg-danger elevation-1">
+                <i class="fas fa-cash-register"></i> <!-- Sales This Year -->
+            </span>
+            <div class="info-box-content">
+                <span class="info-box-text">Sales (@DateTime.Now.Year)</span>
+                <span class="info-box-number">৳ @ViewBag.totalSalesThisYear</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box mb-3">
+            <span class="info-box-icon bg-warning elevation-1">
+                <i class="fas fa-chart-line"></i> <!-- Total Sales -->
+            </span>
+            <div class="info-box-content">
+                <span class="info-box-text">Total Sales Due</span>
+                <span class="info-box-number">৳ @ViewBag.totalSalesDue</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <!-- Current Month Total Sales Count -->
+    <div class="col-lg-3 col-12">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3>@(ViewBag.CurrentMonthSalesCount ?? 0)</h3>
+                <p>Total Sales Count (@DateTime.Now.ToString("MMMM"))</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+            <a href="@Url.Action("Index", "PurchaseAndSales")" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Current Month Total Purchase Count -->
+    <div class="col-lg-3 col-12">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>@(ViewBag.CurrentMonthPurchaseCount ?? 0)</h3>
+                <p>Total Purchase Count (@DateTime.Now.ToString("MMMM"))</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+            <a href="@Url.Action("Index", "PurchaseAndSales")" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Running EMIs -->
+    <div class="col-lg-3 col-12">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>@(ViewBag.RunningEmis ?? 0)</h3>
+                <p>Running EMIs</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <a href="@Url.Action("Index", "EMI")" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Total Office Expenses -->
+    <div class="col-lg-3 col-12">
+        <div class="small-box bg-danger">
+            <div class="inner">
+                <h3>@(ViewBag.TotalExpenses ?? 0)</h3>
+                <p>Total Office Expenses (@DateTime.Now.ToString("MMMM"))</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-building"></i>
+            </div>
+            <a href="@Url.Action("Index", "DailyExpense")" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">
+                    Month Wise Sales Report
+                </h5>
+                <div class="card-tools">
+                    <button class="btn btn-tool" data-card-widget="collapse" type="button">
+                        <i class="fas fa-minus">
+                        </i>
+                    </button>
+                    
+                    <button class="btn btn-tool" data-card-widget="remove" type="button">
+                        <i class="fas fa-times">
+                        </i>
+                    </button>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body" style="display: block;">
+                <div class="row">
+                    <div class="col-md-8">
+                        <p class="text-center">
+                            <strong>
+                                Sales: @(DateTime.Now.Year)
+                            </strong>
+                        </p>
+                        <div class="chart">
+                            <div class="chartjs-size-monitor">
+                                <div class="chartjs-size-monitor-expand">
+                                    <div class="">
+                                    </div>
+                                </div>
+                                <div class="chartjs-size-monitor-shrink">
+                                    <div class="">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Sales Chart Canvas -->
+                            <canvas class="chartjs-render-monitor" height="180" id="salesChart" style="height: 180px; display: block; width: 682px;" width="682">
+                            </canvas>
+                        </div>
+                        <!-- /.chart-responsive -->
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-md-4">
+                        <p class="text-center">
+                            <strong>Sales Related Info</strong>
+                        </p>
+
+                        @{
+                            double totalSales = ViewBag.TotalSalesCount == 0 ? 1 : (double)ViewBag.TotalSalesCount;
+                            double totalPurchase = ViewBag.totalPurchaseCount == 0 ? 1 : (double)ViewBag.TotalPurchaseCount;
+
+                            double totalPaidSalesPercent = Math.Round(((double)ViewBag.TotalPaidSales / totalSales) * 100, 2);
+                            double totalDueSalesPercent = Math.Round(((double)ViewBag.TotalDueSales / totalSales) * 100, 2);
+                            double totalPaidPurchasePercent = Math.Round(((double)ViewBag.TotalPaidPurchase / totalPurchase) * 100, 2);
+                            double totalDuePurchasePercent = Math.Round(((double)ViewBag.TotalDuePurchase / totalPurchase) * 100, 2);
+                        }
+
+                        <div class="progress-group">
+                            <span class="progress-text">Paid Purchase</span>
+                            <span class="float-right">
+                                <b>@ViewBag.TotalPaidPurchase</b> / @ViewBag.TotalPurchaseCount
+                            </span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar bg-success" style="width:@totalPaidPurchasePercent%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-group">
+                            Sales in Due
+                            <span class="float-right">
+                                <b>@ViewBag.TotalDuePurchase</b> / @ViewBag.TotalPurchaseCount
+                            </span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar bg-warning" style="width:@totalDuePurchasePercent%">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-group">
+                            Paid Sales
+                            <span class="float-right">
+                                <b>@ViewBag.TotalPaidSales</b> / @ViewBag.TotalSalesCount
+                            </span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar bg-primary" style="width:@totalPaidSalesPercent%">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-group">
+                            Sales in EMI
+                            <span class="float-right">
+                                <b>@ViewBag.TotalDueSales</b> / @ViewBag.TotalSalesCount
+                            </span>
+                            <div class="progress progress-sm">
+                                <div class="progress-bar bg-danger" style="width:@totalDueSalesPercent%">
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                    </div>
+
+                    <!-- /.col -->
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- ./card-body -->
+            <div class="card-footer" style="display: block;">
+                <div class="row">
+                    <div class="col-sm-4 col-6">
+                        <div class="description-block border-right">
+                            
+                            <h5 class="description-header">
+                                ৳ @ViewBag.TotalSalesRevenue
+                            </h5>
+                            <span class="description-text">
+                                TOTAL SALES REVENUE
+                            </span>
+                        </div>
+                        <!-- /.description-block -->
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-sm-4 col-6">
+                        <div class="description-block border-right">
+                            
+                            <h5 class="description-header">
+                                ৳ @ViewBag.TotalPurchaseCost
+                            </h5>
+                            <span class="description-text">
+                                PURCHASE COST
+                            </span>
+                        </div>
+                        <!-- /.description-block -->
+                    </div>
+                    <!-- /.col -->
+                    @* <div class="col-sm-3 col-6">
+                        <div class="description-block border-right">
+                            <span class="description-percentage text-success">
+                                <i class="fas fa-caret-up">
+                                </i>
+                                @ViewBag.ExpensePercent%
+                            </span>
+                            <h5 class="description-header">
+                                ৳ @ViewBag.TotalOtherExpenses
+                            </h5>
+                            <span class="description-text">
+                                TOTAL Others Expenses
+                            </span>
+                        </div>
+                        <!-- /.description-block -->
+                    </div> *@
+                    <!-- /.col -->
+                    <div class="col-sm-4 col-6">
+                        <div class="description-block">
+                            
+                            <h5 class="description-header">
+                                ৳ @ViewBag.TotalProfit
+                            </h5>
+                            <span class="description-text">
+                                TOTAL PROFIT
+                            </span>
+                        </div>
+                        <!-- /.description-block -->
+                    </div>
+                </div>
+                <!-- /.row -->
+            </div>
+            <!-- /.card-footer -->
+        </div>
+        <!-- /.card -->
+    </div>
+    <!-- /.col -->
+</div>
+<div class="row">
+    <!-- Left col -->
+    <section class="col-lg-8 connectedSortable ui-sortable">
+        <!-- Custom tabs (Charts with tabs)-->
+        
+        <!-- DIRECT CHAT -->
+        <div class="card">
+            <div class="card-header border-transparent">
+                <h3 class="card-title">
+                    Current Runing EMIs
+                </h3>
+                <div class="card-tools">
+                    <button class="btn btn-tool" data-card-widget="collapse" type="button">
+                        <i class="fas fa-minus">
+                        </i>
+                    </button>
+                    <button class="btn btn-tool" data-card-widget="remove" type="button">
+                        <i class="fas fa-times">
+                        </i>
+                    </button>
+                </div>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table m-0">
+                        <thead>
+                            <tr>
+                                <th>
+                                    EMI No
+                                </th>
+                                <th>
+                                    Customer
+                                </th>
+                                <th>
+                                    EMI Date
+                                </th>
+                                <th>
+                                    EMI Amount
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var emi in ViewBag.RunningEmiTbl as List<Hishab360.DTO.Entity.EMI_Entity>)
+                            {
+                                <tr>
+                                    <td>@emi.emi_no</td>
+                                    <td>@emi.Customers?.customer_name</td>
+                                    <td>
+                                        <span class="badge badge-success">
+                                            @emi.next_installments_date?.ToString("dd/MM/yyyy")
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="sparkbar" data-color="#00a65a" data-height="20">
+                                            @emi.emi_amount?.ToString("N0")
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <!-- /.table-responsive -->
+            </div>
+            <!-- /.card-body -->
+            <div class="card-footer clearfix">
+                
+                <a class="btn btn-sm btn-secondary float-right" href="@Url.Action("Index", "EMI")">
+                    View All EMIs
+                </a>
+            </div>
+            <!-- /.card-footer -->
+        </div>
+        <!--/.direct-chat -->
+    </section>
+    <!-- /.Left col -->
+    <!-- right col (We are only adding the ID to make the widgets sortable)-->
+    <section class="col-lg-4 connectedSortable ui-sortable">
+        <!-- Calendar -->
+        <div class="card bg-gradient-success">
+            <div class="card-header border-0 ui-sortable-handle" style="cursor: move;">
+                <h3 class="card-title">
+                    <i class="far fa-calendar-alt"></i> Calendar
+                </h3>
+                <div class="card-tools">
+                    <button class="btn btn-success btn-sm" data-card-widget="collapse" type="button">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button class="btn btn-success btn-sm" data-card-widget="remove" type="button">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body pt-0">
+                <div id="calendar" class="table-responsive"></div>
+            </div>
+        </div>
+        <!-- /.card -->
+        
+        
+    </section>
+    <!-- right col -->
+</div>
+<br />
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js">
+    </script>
+    <script>
+        var ctx = document.getElementById('salesChart').getContext('2d');
+
+               // Get data from ViewBag
+               var labels = @Html.Raw(Json.Serialize(ViewBag.Labels));
+               var data = @Html.Raw(Json.Serialize(ViewBag.Data));
+
+               var salesData = {
+                   labels: labels,
+                   datasets: [{
+                       label: 'Monthly Sales (৳)',
+                       data: data,
+                       borderColor: 'rgb(75, 192, 192)',
+                       borderWidth: 2,
+                       fill: false,
+                       tension: 0.3
+                   }]
+               };
+
+               var salesChart = new Chart(ctx, {
+                   type: 'line',
+                   data: salesData,
+                   options: {
+                       responsive: true,
+                       maintainAspectRatio: false,
+                       scales: {
+                           y: {
+                               beginAtZero: true,
+                               title: {
+                                   display: true,
+                                   text: 'Amount (৳)'
+                               }
+                           },
+                           x: {
+                               title: {
+                                   display: true,
+                                   text: 'Month'
+                               }
+                           }
+                       }
+                   }
+               });
+    </script>
+    <script>
+        // Get the canvas element
+               var ctx = document.getElementById('donutChart').getContext('2d');
+
+               // Sample data for the donut chart (replace with your data)
+               var donutData = {
+                   labels: ['Category 1', 'Category 2', 'Category 3'],
+                   datasets: [{
+                       data: [30, 40, 25], // Replace with your data
+                       backgroundColor: ['rgb(255, 99, 132)', 'rgb(75, 192, 192)', 'rgb(255, 205, 86)'],
+                       hoverOffset: 4
+                   }]
+               };
+
+               // Configure the donut chart
+               var donutChart = new Chart(ctx, {
+                   type: 'doughnut',
+                   data: donutData,
+                   options: {
+                       responsive: true,
+                       maintainAspectRatio: false,
+                       plugins: {
+                           legend: {
+                               position: 'top'
+                           }
+                       }
+                   }
+               });
+    </script>
+    <script>
+        // Example Chart with Demo Data
+        const ctx = document.getElementById('demoChart');
+        if(ctx){
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Demo Sales',
+                        data: [10, 20, 15, 30, 25, 40],
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0,123,255,0.1)',
+                        fill: true
+                    }]
+                }
+            });
+        }
+    </script>
+    <script>
+        function generateCalendar(month, year) {
+            const calendarDiv = document.getElementById('calendar');
+            calendarDiv.innerHTML = '';
+
+            const date = new Date(year, month, 1);
+            const today = new Date();
+
+            const monthNames = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+
+            // Header
+            let html = `<h4 class="text-center text-white">${monthNames[month]} ${year}</h4>`;
+            html += '<table class="table table-sm table-bordered text-white text-center"><thead><tr>';
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            for (let d of days) {
+                html += `<th>${d}</th>`;
+            }
+            html += '</tr></thead><tbody><tr>';
+
+            // Empty cells before first day
+            for (let i = 0; i < date.getDay(); i++) {
+                html += '<td></td>';
+            }
+
+            // Days
+            while (date.getMonth() === month) {
+                const day = date.getDate();
+                const isToday = date.toDateString() === today.toDateString();
+                html += `<td${isToday ? ' class="bg-white text-dark font-weight-bold"' : ''}>${day}</td>`;
+
+                if (date.getDay() === 6) html += '</tr><tr>'; // Saturday
+
+                date.setDate(day + 1);
+            }
+
+            html += '</tr></tbody></table>';
+            calendarDiv.innerHTML = html;
+        }
+
+        // Auto load current month
+        document.addEventListener('DOMContentLoaded', function () {
+            const now = new Date();
+            generateCalendar(now.getMonth(), now.getFullYear());
+        });
+    </script>
+
+}

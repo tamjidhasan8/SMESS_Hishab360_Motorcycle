@@ -1,0 +1,138 @@
+﻿@*Automatic Genareted View by Istiak AI*@
+@model IEnumerable<Hishab360.DTO.Entity.SalesPayments_Entity>
+@{
+    ViewData["Title"] = "Sales wise Due Payments";
+    ViewData["Caption"] = "Sales wise Due Payments";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    <link rel="stylesheet" type="text / css" herf="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" herf="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+
+    <style>
+        .FilterStuff > div {
+            float: none;
+        }
+
+        .dataTables_wrapper.FilterStuff.dataTables_filter {
+            float: right
+        }
+    </style>
+}
+<br />
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card" style="width:800px;">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="ExportPdf()">
+                                    <i class="far fa-file-pdf text-danger"></i> Export to Pdf
+                                </a>&nbsp;
+                                <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="exportToExcel()">
+                                    <i class="far fa-file-excel text-danger"></i> Export to Excel
+                                </a>
+                            </div>
+                            <div class="col-md-6"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contentToPrint" class="card shadow-lg rounded-lg p-4">
+                <!-- sales Info -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h4 class="mb-1 text-dark">Sales No.: <span class="text-primary">@ViewBag.salesData.sales_no</span></h4>
+                            <h5 class="text-muted mb-0">Customer: <span class="text-dark">@ViewBag.salesData.Customer.customer_name</span></h5>
+                        </div>
+                        <div class="text-right">
+                            <h5 class="mb-1 text-success">Sales Amount: @(ViewBag.salesData.total_amount - ViewBag.salesData.discount_amount)</h5>
+                            <h5 class="mb-0 text-danger">Due Amount: @ViewBag.TotalDueAmount</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Title -->
+                <div class="mb-3">
+                    <h5 class="text-primary border-bottom pb-2">
+                        <i class="fas fa-receipt"></i> Customer Payments Details
+                    </h5>
+                </div>
+
+                <!-- Payment Table -->
+                <div class="table-responsive">
+                    <table id="mytable" class="table table-bordered table-hover">
+                        <thead class="bg-primary text-white text-center">
+                            <tr>
+                                <th>Payment Date</th>
+                                <th>Amount</th>
+                                <th>Payment Method</th>
+                                <th>Payment Reference</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-center">
+                                        @(item.payment_date.HasValue ? item.payment_date.Value.ToString("yyyy-MM-dd") : "")
+                                    </td>
+                                    <td class="text-right">@item.payment_amount</td>
+                                    <td class="text-center">@item.payment_method</td>
+                                    <td>@item.payment_reference</td>
+                                    <td>@item.notes</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-light font-weight-bold">
+                                <td colspan="1" class="text-center">Total Paid</td>
+                                <td class="text-right">@ViewBag.TotalPaymentAmount</td>
+                                <td colspan="3"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                <br />
+            </div>
+
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+
+</div>
+@section scripts{
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+    <script>
+        function ExportPdf() {
+            var element = document.getElementById('contentToPrint');
+            var opt = {
+                margin: 2,
+                filename: 'Customer_Payments.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 5 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+    <script>
+        function exportToExcel() {
+            /* Get table element */
+            var table = document.getElementById("mytable");
+
+            /* Convert table to Excel */
+            var wb = XLSX.utils.table_to_book(table);
+
+            /* Save the Excel file */
+            XLSX.writeFile(wb, "Customer_Payments.xlsx");
+        }
+    </script>
+}

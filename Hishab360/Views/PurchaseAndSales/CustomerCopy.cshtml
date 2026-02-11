@@ -1,0 +1,288 @@
+﻿@model Hishab360.DTO.Entity.PurchaseAndSales_Entity
+
+@{
+    ViewData["Title"] = "Customer Copy";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<style>
+    :root {
+        --brand: #dc3545;
+        --ink: #333;
+        --muted: #666;
+        --bg: #eef1f5;
+        --card: #fff;
+        --line: #e9ecef;
+        --shadow: 0 4px 12px rgba(0,0,0,.06);
+        --radius: 12px;
+    }
+
+    body {
+        background: var(--bg);
+        font-family: "Siyam Rupali", "SolaimanLipi", "Segoe UI", Tahoma, sans-serif;
+        font-size: 14px;
+        color: var(--ink);
+    }
+
+    .invoice {
+        max-width: 1100px;
+        margin: 24px auto;
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 20px;
+        border: 1px solid var(--line);
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .header h1 {
+        color: var(--brand);
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .header .tag {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    .header .meta {
+        font-size: 13px;
+        margin-top: 5px;
+        color: #444;
+    }
+
+    .divider {
+        height: 3px;
+        width: 120px;
+        background: var(--brand);
+        margin: 12px auto;
+        border-radius: 2px;
+    }
+
+    .grid-2, .grid-3 {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .section {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px;
+        background: #fafafa;
+    }
+
+    .section h3 {
+        font-size: 15px;
+        font-weight: bold;
+        color: var(--brand);
+        margin-bottom: 10px;
+    }
+
+    .field {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+
+    .field label {
+        font-weight: bold;
+        min-width: 110px;
+        color: var(--brand);
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+    }
+
+    .table th, .table td {
+        border: 1px solid var(--line);
+        padding: 6px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .table th {
+        background: #f3f4f6;
+    }
+
+    .signs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 20px 0;
+    }
+
+    .sign {
+        text-align: center;
+        border: 1px dashed var(--line);
+        border-radius: 8px;
+        padding: 14px;
+    }
+
+    .sign .line {
+        height: 1px;
+        background: #000;
+        margin: 40px 0 8px;
+    }
+
+    .notice {
+        background: #fff4f4;
+        border: 1px solid #ffdede;
+        border-left: 4px solid var(--brand);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+
+    .footer-note {
+        text-align: center;
+        font-size: 13px;
+        color: #d90429;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .actions {
+        text-align: right;
+        margin-top: 15px;
+    }
+
+    .btn {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .btn-primary {
+        background: var(--brand);
+        color: #fff;
+        border-color: var(--brand);
+    }
+</style>
+
+<div class="invoice">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>মেসার্স সাইফুল মোটরস</h1>
+        <div class="tag">নতুন ও ব্যবহৃত মোটরসাইকেল ক্রয়-বিক্রয় কেন্দ্র</div>
+        <div class="meta">
+            ঠিকানা: শহীদ জিয়াউর রহমান সড়ক, পীরগঞ্জ, ঠাকুরগাঁও · মোবাইল: ০১৭১৮-৪৮৭৫৩৮, ০১৭৬১-৫৯৫৭৩৮
+        </div>
+        <div class="divider"></div>
+    </div>
+
+    <!-- CUSTOMER + GUARANTOR -->
+    <div class="grid-2">
+        <div class="section">
+            <h3>ক্রেতা (বাকি: @((Model?.Customer?.due_balance ?? 0M).ToString("N2")) টাকা)</h3>
+            <div class="field"><label>নাম:</label> <div>@Model?.Customer?.customer_name</div></div>
+            <div class="field"><label>পিতার নাম:</label> <div>@Model?.Customer?.father_name</div></div>
+            <div class="field"><label>এনআইডি:</label> <div>@Model?.Customer?.nid</div></div>
+            <div class="field"><label>মোবাইল:</label> <div>@Model?.Customer?.phone</div></div>
+            <div class="field"><label>ঠিকানা:</label> <div>@Model?.Customer?.address</div></div>
+            <div class="field"><label>মন্তব্য:</label> <div>@Model?.Customer?.notes</div></div>
+        </div>
+        <div class="section">
+            <h3>জামিনদার / বিক্রয় প্রতিনিধি (কমিশন: @((Model?.SalesAgent?.commission_amount ?? 0M).ToString("N2")) টাকা)</h3>
+            <div class="field"><label>নাম:</label> <div>@Model?.SalesAgent?.commissionAgent_name</div></div>
+            <div class="field"><label>যোগাযোগকারী:</label> <div>@Model?.SalesAgent?.contact_name</div></div>
+            <div class="field"><label>মোবাইল:</label> <div>@Model?.SalesAgent?.contact_phone</div></div>
+            <div class="field"><label>ইমেইল:</label> <div>@Model?.SalesAgent?.contact_email</div></div>
+            <div class="field"><label>ঠিকানা:</label> <div>@Model?.SalesAgent?.address</div></div>
+            <div class="field"><label>ওয়েবসাইট:</label> <div>@Model?.SalesAgent?.website</div></div>
+        </div>
+    </div>
+
+    <!-- MOTORCYCLE DETAILS -->
+    <div class="section">
+        <h3>মোটরসাইকেলের বিবরণ (বিক্রয় মূল্য: @Model?.sales_amount.ToString("N2") টাকা)</h3>
+        <div class="grid-3">
+            <div class="field"><label>মডেল:</label> <div>@Model?.Items?.name</div></div>
+            <div class="field"><label>রং:</label> <div>@Model?.color</div></div>
+            <div class="field"><label>সিসি:</label> <div>@Model?.cc</div></div>
+            <div class="field"><label>ইঞ্জিন নং:</label> <div>@Model?.engine_no</div></div>
+            <div class="field"><label>চেসিস নং:</label> <div>@Model?.chasis_no</div></div>
+            <div class="field"><label>বিক্রয়ের তারিখ:</label> <div>@((Model?.sales_date)?.ToString("dd-MM-yyyy") ?? "N/A")</div></div>
+        </div>
+    </div>
+
+    <!-- PURCHASE INFORMATION -->
+    <div class="section">
+        <h3>লেনদেনের তথ্য (পরিশোধ পদ্ধতি: @Model?.sales_payment_type)</h3>
+        <div class="grid-3">
+            <div class="field"><label>মোট মূল্য:</label> <div>@Model?.total_sales_amount.ToString("N2") টাকা</div></div>
+            <div class="field"><label>অগ্রিম পরিশোধ:</label> <div>@Model?.sales_paid_amount.ToString("N2") টাকা</div></div>
+            <div class="field"><label>বাকি:</label> <div>@Model?.sales_due_amount.ToString("N2") টাকা</div></div>
+            <div class="field"><label>প্রতি কিস্তি:</label> <div>@(Model?.emi_amount.ToString("N2") ?? "N/A")</div></div>
+            <div class="field"><label>মন্তব্য:</label> <div>@Model?.sales_notes</div></div>
+        </div>
+
+        <!-- Installment Schedule -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ক্রমিক</th>
+                    <th>পরিশোধের তারিখ</th>
+                    <th>পরিশোধিত (৳)</th>
+                    <th>পরিশোধের পর বাকি (৳)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.emi_installment_no != null)
+                {
+                    <tr><td colspan="4">ডেটা লুপ হবে এখানে</td></tr>
+                }
+                else
+                {
+                    <tr><td colspan="4">কোনো কিস্তি নির্ধারিত নয়।</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SIGNATURES -->
+    <div class="signs">
+        <div class="sign"><div class="line"></div>ক্রেতার স্বাক্ষর</div>
+        <div class="sign"><div class="line"></div>বিক্রয় প্রতিনিধির স্বাক্ষর</div>
+        <div class="sign"><div class="line"></div>অফিস অনুমোদন</div>
+    </div>
+
+    <!-- NOTICE -->
+    <div class="notice">
+        <p>আমি নির্ধারিত সময়ের মধ্যে বাকি টাকা পরিশোধ করবো। বিলম্ব হলে দৈনিক ৫০০/- টাকা জরিমানা পরিশোধ করবো।</p>
+        <p>পূর্ণ পরিশোধ না হওয়া পর্যন্ত মোটরসাইকেল হস্তান্তর বা বিক্রয় করা যাবে না।</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-note">
+        * বিক্রিত গাড়ি ফেরত বা পরিবর্তনযোগ্য নয়। কেনার আগে যাচাই করে নিন। *
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+        <button class="btn" onclick="window.history.back()">ফিরে যান</button>
+        <button class="btn btn-primary" onclick="window.print()">প্রিন্ট করুন</button>
+    </div>
+</div>

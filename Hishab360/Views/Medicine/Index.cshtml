@@ -1,0 +1,136 @@
+﻿@model IEnumerable<Hishab360.DTO.Entity.MedicineName_Entity>
+
+@{
+    ViewData["Title"] = "Medicine Management";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<div class="container mt-3">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post" asp-controller="Medicine" asp-action="Index" class="compact-form">
+                <input type="hidden" name="id" id="medId" />
+
+                <div class="row">
+                    <div class="col-md-3">
+                        <label class="form-label">Medicine Name</label>
+                        <input name="medicine_name" id="medicineName" class="form-control" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Generic Name</label>
+                        <select name="generic_name" id="genericName" class="form-control select2">
+                            <option></option>
+                            @if (ViewBag.Generics != null)
+                            {
+                                foreach (var g in ViewBag.Generics as List<string>)
+                                {
+                                    <option value="@g">@g</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Company Name</label>
+                        <select name="company_name" id="companyName" class="form-control select2">
+                            <option></option>
+                            @if (ViewBag.Companies != null)
+                            {
+                                foreach (var c in ViewBag.Companies as List<string>)
+                                {
+                                    <option value="@c">@c</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Remarks</label>
+                        <input name="remarks" id="remarks" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="text-end mt-2">
+                    <button type="submit" class="btn btn-sm btn-primary">
+                        <i class="fa fa-plus"></i> Add / Update Medicine
+                    </button>
+                </div>
+            </form>
+
+            <hr />
+
+            <table id="medicineTable" class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Generic</th>
+                        <th>Company</th>
+                        <th>Remarks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var med in Model)
+                        {
+                            <tr data-id="@med.id"
+                                data-name="@med.medicine_name"
+                                data-generic="@med.generic_name"
+                                data-company="@med.company_name"
+                                data-remarks="@med.remarks">
+                                <td>@med.medicine_name</td>
+                                <td>@med.generic_name</td>
+                                <td>@med.company_name</td>
+                                <td>@med.remarks</td>
+                                <td>
+                                    <a href="#" class="text-warning edit-btn"><i class="fa fa-edit"></i></a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No medicines found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Generic select2
+            $('#genericName').select2({
+                tags: true,
+                placeholder: "Select or type generic",
+                allowClear: true
+            });
+
+            // Company select2
+            $('#companyName').select2({
+                tags: true,
+                placeholder: "Select or type company",
+                allowClear: true
+            });
+
+            // Edit button handler
+            $('#medicineTable').on('click', '.edit-btn', function () {
+                const row = $(this).closest('tr');
+                $('#medId').val(row.data('id'));
+                $('#medicineName').val(row.data('name'));
+                $('#genericName').val(row.data('generic')).trigger('change');
+                $('#companyName').val(row.data('company')).trigger('change');
+                $('#remarks').val(row.data('remarks'));
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+}

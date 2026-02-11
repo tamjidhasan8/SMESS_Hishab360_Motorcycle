@@ -1,0 +1,55 @@
+﻿@model List<Hishab360.DTO.Entity.Module_Builder.TableDesign_Entity>
+@{
+    ViewData["Title"] = "Design of " + ViewData["TableName"]+" Table";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<h2 style="color: blue; text-align: center;">@ViewData["Title"]</h2>
+<p style="color:blueviolet;">If Input Type Foreign Key Then Set <b style="color:red;">{"RelationTable":"","Key":"","Value":""}</b> To Remarks <br />If Input Type Dropdown Then Set <b style="color:red;">{"Values":"","",""}</b> To Remarks ]</p>
+<br />
+<form asp-controller="Table" asp-action="UpdateTableDesign" method="post">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Column Name</th>
+                <th>Data Type</th>
+                <th>Caption</th>
+                <th>Input Type</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input type="hidden" name="tableName" value="@ViewBag.TableName" class="form-control" readonly />
+                        <input type="text" name="[@i].ColumnName" value="@Model[i].ColumnName" class="form-control" readonly />
+                    </td>
+                    <td>
+                        <input type="text" name="[@i].DataType" value="@Model[i].DataType" class="form-control" readonly />
+                    </td>
+                    <td>
+                        <input type="text" name="[@i].Caption" value="@Model[i].Caption" class="form-control" />
+                    </td>
+                    <td>
+                        <select name="[@i].InputType" id="[@i].InputType" asp-for="@Model[i].InputType" class="form-control">
+                            <option value="0">Select One</option>
+                            <option value="PrimaryKey">Primary Key</option>
+                            <option value="Number">Number</option>
+                            <option value="Date">Date</option>
+                            <option value="Text">Text</option>
+                            <option value="ForeignKey">Foreign Key</option>
+                            <option value="Dropdown">Dropdown</option>
+                        </select>
+                        <input type="hidden" name="[@i].ModelType" value="@Model[i].ModelType" class="form-control" />
+                    </td>
+                    <td>
+                        <input type="text" name="[@i].Remark" value="@Model[i].Remark" class="form-control" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>

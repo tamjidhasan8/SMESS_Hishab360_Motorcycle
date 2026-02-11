@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "HR Page";
+    ViewData["Caption"] = "HR Manu";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+<br />
+<br />
+<input type="text" name="monthName" class="form-control" />
+<input type="text" name="year" class="form-control" />
+<table class="table table-bordered table-responsive" id="E59866" style="border-color:black;text-align: center;">
+    <thead>
+        <tr Style="background-color:#52FED2;color:black;">
+            <th>ID</th>
+            <th>NAME</th>
+            <th class="rotated-th">01</th>
+            <th class="rotated-th">02</th>
+            <th class="rotated-th">03</th>
+            <th class="rotated-th">04</th>
+            <th class="rotated-th">05</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>01</td>
+            <td>MD. Istiak Alam</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">L</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">A</td>
+            <td contenteditable="true">P</td>
+        </tr>
+        <tr>
+            <td>02</td>
+            <td>MD. XYZ</td>
+            <td contenteditable="true">A</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+        </tr>
+        <tr>
+            <td>03</td>
+            <td>MD. ABC</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+            <td contenteditable="true">P</td>
+        </tr>
+    </tbody>
+</table>
+<input type="submit" value="Create" class="btn btn-primary" onclick="postDataToController()" />
+
+@section scripts{
+    <script>
+        function postDataToController() {
+            var monthNameField = document.querySelector('[name="monthName"]');
+            var yearField = document.querySelector('[name="year"]');
+
+            var allData = {
+                "monthNameField": monthNameField,
+                "yearField": yearField,
+                "tabledatas": [] // An array to hold order items
+            };
+
+            // Loop through the table rows to collect order item data
+            $("#E59866 tbody tr").each(function () {
+                var tabledata = {
+                    id: $(this).find("td:eq(0)").text(),
+                    name: $(this).find("td:eq(1)").text(),
+                    one: $(this).find("td:eq(2)").text(),
+                    two: $(this).find("td:eq(3)").text(),
+                    three: $(this).find("td:eq(4)").text(),
+                    four: $(this).find("td:eq(5)").text(),
+                    five: $(this).find("td:eq(6)").text()
+                };
+                allData.tabledatas.push(tabledata);
+            });
+
+            // Send the data to the controller using AJAX
+            $.ajax({
+                type: 'POST',
+                dataType: 'json',
+                contentType: 'application/json',
+                url: '/Home/Attendance', // Replace with the actual controller and action names
+                data: JSON.stringify(allData), // Convert the object to a JSON string
+                success: function (response) {
+                    if (response === "S") {
+                        // Redirect to the index page if the operation was successful
+                        window.location.href = '/Home/Attendance'; // Update with your actual URL
+                    } else {
+                        alert('Oops! Something went wrong');
+                    }
+                },
+                error: function (e) {
+                    alert('Oops! Something went wrong');
+                }
+            });
+        }
+
+    </script>
+}

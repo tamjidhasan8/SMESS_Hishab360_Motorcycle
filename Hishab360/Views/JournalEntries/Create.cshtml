@@ -1,0 +1,87 @@
+﻿@*Automatic Genareted View by Istiak AI*@
+@model Hishab360.DTO.Entity.JournalEntries_Entity
+@{
+    ViewData["Title"] = "General Journal";
+    ViewData["Caption"] = "General Journal";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<br />
+<div  class="row mt-n2">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+	                    <label class="control-label">Description</label>
+                        <input type="Text" asp-for="description" class="form-control" />
+	                    <span asp-validation-for="description" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+	                    <label class="control-label">Posting Date</label>
+                        <input type="Date" asp-for="posting_date" required class="form-control" />
+	                    <span asp-validation-for="posting_date" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+	                    <label class="control-label">Document No</label>
+                        <input type="Text" asp-for="document_no" required class="form-control" />
+	                    <span asp-validation-for="document_no" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+	                    <label class="control-label">Journal Type</label>
+                        <input type="Text" asp-for="journal_type" value="General" readonly class="form-control" />
+                    </div>
+                    <div class="form-group">
+	                    <label class="control-label">Debit Account</label>
+                        <select asp-for="debit_account_id" asp-items="ViewBag.financialaccount"  class="form-control"></select>
+	                    <span asp-validation-for="debit_account_id" class="text-danger"></span>
+                    </div>
+                    @*<div class="form-group">
+	                    <label class="control-label">Debit Amount</label>
+                        <input type="Number" asp-for="debit_amount" class="form-control" />
+	                    <span asp-validation-for="debit_amount" class="text-danger"></span>
+                    </div>*@
+                    <div class="form-group">
+                        <label class="control-label">Credit Account</label>
+                        <select asp-for="credit_account_id" asp-items="ViewBag.financialaccount" class="form-control"></select>
+                        <span asp-validation-for="credit_account_id" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+	                    <label class="control-label">Amount</label>
+                        <input type="Number" asp-for="credit_amount" required class="form-control" />
+	                    <span asp-validation-for="credit_amount" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+	                    <label class="control-label">Notes</label>
+                        <input type="Text" asp-for="notes" value="Manual Entry" class="form-control" />
+	                    <span asp-validation-for="notes" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Create" class="btn btn-primary float-right"/>
+                        <p class="float-right">&nbsp;</p>
+                        <a class="btn btn-info float-right" asp-action="Index">Back</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        </div>
+    <div class="col-md-2"></div>
+</div>
+
+<div>  
+</div>
+
+@section scripts {
+
+    <script>
+        function goBack() {
+            history.back();
+        }
+    </script>
+}

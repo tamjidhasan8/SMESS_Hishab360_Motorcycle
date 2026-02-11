@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "Procurement Page";
+    ViewData["Caption"] = "Purchases Manu";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+}
+
+<br />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<button class="btn btn-info  " onclick="goBack()"><span> <i class="fa-solid fa-arrow-left "></i></span> Back</button>
+
+<br />
+<div class="row mt-n4">
+    <div class="col-md-3"></div>
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-body">
+                @*<a class="btn btn-app bg-success" asp-controller="Product" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+            <img src="~/images/product.png" style="width:90px;height:65px;" />
+            <h6>Product Setup</h6>
+        </a>*@
+                <a class="btn btn-app bg-success" asp-controller="Item" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/product.png" style="width:90px;height:65px;" />
+                    <h6>Items</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="Supplier" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/supli.png" style="width:90px;height:65px;" />
+                    <h6>Supplier Setup</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="PurchaseOrders" asp-action="Index" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/pur.png" style="width:90px;height:65px;" />
+                    <h6>Purchases Order</h6>
+                </a>
+                <a class="btn btn-app bg-success" asp-controller="PurchasePayments" asp-action="Create" style="width:120px;height:120px;text-align:center;">
+                    <img src="~/images/fp.png" style="width:90px;height:65px;" />
+                    <h6>Purchases Payments</h6>
+                </a>
+                @*<a class="btn btn-app bg-success" asp-controller="" asp-action="" style="width:120px;height:120px;text-align:center;">
+            <img src="~/images/pitems.png" style="width:90px;height:65px;" />
+            <h6>Purchases Items</h6>
+        </a>*@
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>
+
+@section scripts {
+
+    <script>
+        function goBack() {
+            history.back();
+        }
+    </script>
+}

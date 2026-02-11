@@ -1,0 +1,192 @@
+﻿@*Automatic Genareted View by Istiak AI*@
+@model IEnumerable<Hishab360.DTO.Entity.FinancialAccount_Entity>
+@{
+    ViewData["Title"] = "Balance Sheet";
+    ViewData["Caption"] = "";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    <link rel="stylesheet" type="text / css" herf="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" herf="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+
+    <style>
+
+        .FilterStuff > div {
+            float: none;
+        }
+
+        .dataTables_wrapper.FilterStuff.dataTables_filter {
+            float: right
+        }
+    </style>
+    double totalAsset = 0;
+    double totalLiability = 0;
+    double totalEquity = 0;
+    double totalIncome = 0;
+    double totalExpenses = 0;
+}
+<br />
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card" style="width:800px;">
+            <div class="card-header">
+                <div class="row">
+                    <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="ExportPdf()">
+                        <i class="far fa-file-pdf text-danger"></i> Export to Pdf
+                    </a> &nbsp;
+                    <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="exportToExcel()">
+                        <i class="far fa-file-excel text-danger"></i> Export to Excel
+                    </a>
+                </div>
+                @*<div style="text-align:center">
+                    <h2 style="color:mediumblue"><b>Balance Sheet</b></h2>
+                </div>*@
+            </div>
+            <div id="contentToPrint" class="card-body">
+                <table id="mytable" class="table w-100">
+                    <thead>
+                        <tr>
+                            <th colspan="4" style="text-align:center;"><h5 style="color:mediumblue"><b>Balance Sheet</b></h5></th>
+                        </tr>
+                        <tr>
+                            <th colspan="3" style="text-align:center;">Description</th>
+                            <th colspan="1" style="text-align:right;">Amount in BDT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" style="text-align:left;">Assets</td>
+                        </tr>
+                        @foreach (var item in Model)
+                        {
+                            if (item.account_type == "Asset")
+                            {
+                                <tr>
+                                    <td colspan="1" style="text-align:center;"></td>
+                                    <td colspan="1" style="text-align:center;"></td>
+                                    <td colspan="1" style="text-align:left;">@Html.DisplayFor(modelItem => item.account_name)</td>
+                                    <td colspan="1" style="text-align:right;">@Html.DisplayFor(modelItem => item.balance)</td>
+                                </tr>
+                                totalAsset += ((double)item.balance);
+                            }
+                        }
+                        <tr>
+                            <td colspan="3" style="text-align:left;"><b>Total Assets</b></td>
+                            <td colspan="1" style="text-align:right;"><b>@totalAsset</b></td>
+                        </tr>
+                        <tr>
+                            <td colspan="4" style="text-align:left;">Liabilites + Equity</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="3" style="text-align:left;">Liabilites</td>
+                        </tr>
+                        @foreach (var item1 in Model)
+                        {
+                            if (item1.account_type == "Liability")
+                            {
+                                <tr>
+                                    <td colspan="1" style="text-align:center;"></td>
+                                    <td colspan="1" style="text-align:center;"></td>
+                                    <td colspan="1" style="text-align:left;">@Html.DisplayFor(modelItem => item1.account_name)</td>
+                                    <td colspan="1" style="text-align:right;">@Html.DisplayFor(modelItem => item1.balance)</td>
+                                </tr>
+                                totalLiability += ((double)item1.balance);
+                            }
+                        }
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="2" style="text-align:left;"><b>Total Liabilites</b></td>
+                            <td colspan="1" style="text-align:right;"><b>@totalLiability</b></td>
+                        </tr>
+
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="3" style="text-align:left;">Equity</td>
+                        </tr>
+                        @foreach (var item2 in Model)
+                        {
+                            if (item2.account_type == "Equity")
+                            {
+                                <tr>
+                                    <td colspan="1" style="text-align:center;"></td>
+                                    <td colspan="1" style="text-align:center;"></td>
+                                    <td colspan="1" style="text-align:left;">@Html.DisplayFor(modelItem => item2.account_name)</td>
+                                    <td colspan="1" style="text-align:right;">@Html.DisplayFor(modelItem => item2.balance)</td>
+                                </tr>
+                                totalEquity += ((double)item2.balance);
+                            }
+                        }
+                        @foreach (var item3 in Model)
+                        {
+                            if (item3.account_type == "Income")
+                            {
+                                totalIncome += ((double)item3.balance);
+                            }
+                            else if (item3.account_type == "Expense")
+                            {
+                                totalExpenses += ((double)item3.balance);
+                            }
+                        }
+                        @{
+                            var retainedEarning = totalIncome + @totalExpenses;
+                            totalEquity += retainedEarning;
+                            var totalLE = totalLiability + totalEquity;
+                        }
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="1" style="text-align:left;">Retained Earning</td>
+                            <td colspan="1" style="text-align:right;">@retainedEarning</td>
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="text-align:center;"></td>
+                            <td colspan="2" style="text-align:left;"><b>Total Equity</b></td>
+                            <td colspan="1" style="text-align:right;"><b>@totalEquity</b></td>
+                        </tr>
+
+
+                        <tr>
+                            <td colspan="3" style="text-align:left;"><b>Total Liabilites and Equity</b></td>
+                            <td colspan="1" style="text-align: right;"><b>@totalLE</b></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+
+</div>
+@section scripts{
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+    <script>
+        function ExportPdf() {
+            var element = document.getElementById('contentToPrint');
+            var opt = {
+                margin: 2,
+                filename: 'Balance_Sheet.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 5 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+    <script>
+        function exportToExcel() {
+            /* Get table element */
+            var table = document.getElementById("mytable");
+
+            /* Convert table to Excel */
+            var wb = XLSX.utils.table_to_book(table);
+
+            /* Save the Excel file */
+            XLSX.writeFile(wb, "Balance_Sheet.xlsx");
+        }
+    </script>
+}

@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Sales wise Due Payments";
+    ViewData["Caption"] = "Sales wise Due Payments";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <style>
+        .modal-content {
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: #007bff;
+            color: #fff;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            border-radius: 6px;
+        }
+
+        .select2-container .select2-selection--single {
+            height: 38px;
+            padding: 6px 12px;
+        }
+    </style>
+}
+
+<div class="modal fade" id="salesModal" tabindex="-1" role="dialog" aria-labelledby="salesModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <form asp-action="saleswiseReportResult" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="salesModalLabel">Select Sales No. to Generate Report</h5>
+                    <button type="button" class="close text-white" id="closeModalBtn" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="salesDropdown">Sales No:</label>
+                        <select name="sales_id" id="salesDropdown" class="form-control" required>
+                            <option value="">Select Sales No.</option>
+                            @foreach (var sales in (SelectList)ViewData["sales"])
+                            {
+                                <option value="@sales.Value">@sales.Text</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Ensure modal opens automatically
+            $('#salesModal').modal({
+                backdrop: 'static',
+                keyboard: false
+            }).modal('show');
+
+            // Initialize Select2
+            $('#salesDropdown').select2({
+                placeholder: "Search or Select Sales No",
+                allowClear: true,
+                width: '100%'
+            });
+             
+            // Close button redirects back
+            $('#closeModalBtn, #cancelBtn').on('click', function () {
+                window.location.href = '@Url.Action("Sales", "Report")';
+            });
+        });
+    </script>
+}

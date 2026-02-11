@@ -1,0 +1,431 @@
+﻿@*Automatic Genareted View by Istiak AI*@
+@model IEnumerable<Hishab360.DTO.Entity.JournalEntries_Entity>
+@{
+    ViewData["Title"] = "Financial Equity Report";
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    <link rel="stylesheet" type="text / css" herf="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.5.2/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" herf="https://cdn.datatables.net/1.10.24/css/dataTables.bootstrap4.min.css" />
+
+    <style>
+
+        .FilterStuff > div {
+            float: none;
+        }
+
+        .dataTables_wrapper.FilterStuff.dataTables_filter {
+            float: right
+        }
+    </style>
+    int i = 1;
+    double totalAsset = 0;
+    double totalLE = 0;
+}
+<br />
+<div class="row">
+    <div class="card">
+        <div class="card-header">
+            @*<a class="btn btn-success" asp-action="Create"><i class="fa fa-plus"></i>Add EmployeeSalaryPayments</a>*@
+            <div class="row">
+                <div class="col-md-12">
+                    <form method="get">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="ExportPdf()">
+                                <i class="far fa-file-pdf text-danger"></i> Export to Pdf
+                            </a>&nbsp;
+                            <a class="btn btn-light text-capitalize" data-mdb-ripple-color="dark" onclick="exportToExcel()">
+                                <i class="far fa-file-excel text-danger"></i> Export to Excel
+                            </a>
+                        </div>
+                        
+                            <div class="col-md-1">
+                                <label for="startDate">Start Date:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input name="startDate" type="date" id="startDate"
+                                       value="@(ViewBag.startdate != null ? ((DateTime)ViewBag.startdate).ToString("yyyy-MM-dd") : "")"
+                                       class="form-control">
+                            </div>
+                            <div class="col-md-1">
+                                <label for="startDate">End Date:</label>
+                            </div>
+                            <div class="col-md-2">
+                                <input name="endDate" type="date" id="endDate"
+                                       value="@(ViewBag.endDate != null ? ((DateTime)ViewBag.endDate).ToString("yyyy-MM-dd") : "")"
+                                       class="form-control">
+                            </div>
+                            <div class="col-md-2">
+                                <button id="filterDate" type="button" class="btn btn-primary" onclick="this.form.submit()">Filter</button>
+                            </div>
+                        
+                    </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- /.card-header -->
+        
+        <div id="contentToPrint" class="card-body">
+            <table id="mytable" class="table table-bordered table-responsive small">
+                <thead>
+                    <tr>
+                        <th colspan="16" style="text-align:center;">Financial Equity</th>
+                    </tr>
+                    <tr>
+                        <th colspan="1" style="text-align:center;"></th>
+                        <th colspan="5" style="text-align:center;">Asset</th>
+                        <th colspan="2" style="text-align:center;">Liability</th>
+                        <th colspan="2" style="text-align:center;">Equity</th>
+                        <th colspan="4" style="text-align:center;">Expense</th>
+                        <th colspan="1" style="text-align:center;">Income</th>
+                        <th colspan="1" style="text-align:center;">Drawing</th>
+                    </tr>
+                    <tr>
+                        <th style="text-align:center;">Date</th>
+                        <th style="text-align:right;">Cash</th>
+                        <th style="text-align:right;">Bank</th>
+                        <th style="text-align:right;">Furniture</th>
+                        <th style="text-align:right;">Office Equipment</th>
+                        <th style="text-align:right;">Machineries</th>
+                        <th style="text-align:right;">Receivable</th>
+                        <th style="text-align:right;">Payable</th>
+                        <th style="text-align:right;">Loan</th>
+                        <th style="text-align:right;">Capital of Shareholders</th>
+                        <th style="text-align:right;">Opening Balance</th>
+                        <th style="text-align:right;">Employee Salary</th>
+                        <th style="text-align:right;">Office Expenses</th>
+                        <th style="text-align:right;">Purchase</th>
+                        <th style="text-align:right;">VAT/TAX</th>
+                        <th style="text-align:right;">Sales Revenue</th>
+                        <th style="text-align:right;">Withdrawn</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(item.posting_date.HasValue ? item.posting_date.Value.ToString("dd/MM/yyyy") : "No Date")</td>
+                            @if ((@item.FinancialAccount.account_name == "Cash") || (@item.FinancialAccount1.account_name == "Cash"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Cash")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalAsset += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalAsset += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Bank") || (@item.FinancialAccount1.account_name == "Bank"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Bank")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalAsset += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalAsset += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Furniture") || (@item.FinancialAccount1.account_name == "Furniture"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Furniture")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalAsset += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalAsset += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Office Equipment") || (@item.FinancialAccount1.account_name == "Office Equipment"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Office Equipment")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalAsset += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalAsset += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Machineries") || (@item.FinancialAccount1.account_name == "Machineries"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Machineries")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalAsset += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalAsset += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Receivable") || (@item.FinancialAccount1.account_name == "Receivable"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Receivable")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalAsset += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalAsset += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Payable") || (@item.FinancialAccount1.account_name == "Payable"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Payable")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Loan") || (@item.FinancialAccount1.account_name == "Loan"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Loan")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Capital of Shareholders") || (@item.FinancialAccount1.account_name == "Capital of Shareholders"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Capital of Shareholders")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Opening Balance") || (@item.FinancialAccount1.account_name == "Opening Balance"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Opening Balance")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Employee Salary") || (@item.FinancialAccount1.account_name == "Employee Salary"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Employee Salary")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Office Expenses") || (@item.FinancialAccount1.account_name == "Office Expenses"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Office Expenses")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Purchase") || (@item.FinancialAccount1.account_name == "Purchase"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Purchase")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "VAT/TAX") || (@item.FinancialAccount1.account_name == "VAT/TAX"))
+                            {
+                                if (@item.FinancialAccount.account_name == "VAT/TAX")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Sales Revenue") || (@item.FinancialAccount1.account_name == "Sales Revenue"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Sales Revenue")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                            @if ((@item.FinancialAccount.account_name == "Withdrawn") || (@item.FinancialAccount1.account_name == "Withdrawn"))
+                            {
+                                if (@item.FinancialAccount.account_name == "Withdrawn")
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.debit_amount)</td>
+                                    totalLE += ((double)item.debit_amount);
+                                }
+                                else
+                                {
+                                    <td style="text-align:right;">@Html.DisplayFor(modelItem => item.credit_amount)</td>
+                                    totalLE += ((double)item.credit_amount);
+                                }
+                            }
+                            else
+                            {
+                                <td></td>
+                            }
+                        </tr>
+                    }
+
+                    <tr>
+                        <td colspan="5" style="text-align:center;"><b>Total Asset= @totalAsset</b></td>
+                        <td colspan="11" style="text-align:center;"><b>Total Liability+Equity+Expense+Income+Drawing= @totalLE</b></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@section scripts{
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.10.24/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#mytable').DataTable({
+                language: { search: '', searchPlaceholder: "Search..." },
+                dom: '<"ButtonStuff"B><"FilterStuff"f>t<"bottom"p><"Bfrtip">'
+            });
+        });
+    </script>
+    <script>
+        function ExportPdf() {
+            var element = document.getElementById('contentToPrint');
+            var opt = {
+                margin: 2,
+                filename: 'Financial_Equity.pdf',
+                image: { type: 'jpeg', quality: 1 },
+                html2canvas: { scale: 5 },
+                jsPDF: { unit: 'mm', format: 'a3', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+    <script>
+        function exportToExcel() {
+            /* Get table element */
+            var table = document.getElementById("mytable");
+
+            /* Convert table to Excel */
+            var wb = XLSX.utils.table_to_book(table);
+
+            /* Save the Excel file */
+            XLSX.writeFile(wb, "Financial_Equity.xlsx");
+        }
+    </script>
+}
